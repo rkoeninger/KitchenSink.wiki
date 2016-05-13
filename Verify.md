@@ -211,8 +211,19 @@ x => x.Friends.Any(y => y.LivesIn("Cincinnati"))
 ... null return values of methods?
 	... just like any other null
 
-
-
-
 BuildRobustBlock : (Expr currentExpr) => (List<Expr> varExpr, List<Expr> blockExprs)
+
+var errors = Verify.That(thing)
+	.Is(x => ..., "Error message")
+	.Is(x => ..., "Error message")
+	.IsNot(x => ..., x => "Error message of" + x.Prop)
+	.Branch(v => v
+		.Is(x => ...)
+		.Is(x => ...)
+		.Is(x => ...))
+	.Is(x => ...)
+
+data V a = Good a | Bad
+Func<Func<A, B>, V<A>, V<B>> map = f, Bad => Bad, f, (Good x) => V(f x)
+Func<A, V<A>> notNull = x => x != null
 ```
