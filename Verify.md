@@ -1,4 +1,4 @@
-# Verify
+# Verify/Extact
 
 Use expression trees to examine object hierarchies:
 
